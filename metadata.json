@@ -1,0 +1,6 @@
+{
+  "name": "কৃষ্ণেন্দু AI",
+  "description": "Smart AI auto-reply assistant for WhatsApp, Messenger, and Instagram messages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
