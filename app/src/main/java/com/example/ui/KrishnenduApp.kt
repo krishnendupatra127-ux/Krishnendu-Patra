@@ -486,7 +486,9 @@ fun KrishnenduApp(
                                 quotaStatus = quotaStatus,
                                 referralCode = settings.referralCode,
                                 upiId = settings.upiId,
+                                websiteUrl = settings.websiteUrl,
                                 onSaveUpiId = viewModel::saveUpiId,
+                                onSaveWebsiteUrl = viewModel::saveWebsiteUrl,
                                 onShowMessage = showSnackbar
                             )
                         }

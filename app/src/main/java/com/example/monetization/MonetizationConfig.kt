@@ -61,6 +61,20 @@ object MonetizationConfig {
     const val DEFAULT_UPI_ID = "8509079766@fam"
     const val DEFAULT_PAYEE_NAME = "Krishnendu AI"
 
+    // App identity & user-provided external APK SHA-256 hash/fingerprint reference
+    const val APP_PACKAGE_ID = "com.aistudio.krishnenduai.vxqplm"
+    const val EXTERNAL_APK_SHA256 = "988d3f061dd215fcdd3ce173e091d97ccb7228007f734463315f9ebca705080d"
+    const val EXTERNAL_APK_SHA256_COLON =
+        "98:8D:3F:06:1D:D2:15:FC:DD:3C:E1:73:E0:91:D9:7C:CB:72:28:00:7F:73:44:63:31:5F:9E:BC:A7:05:08:0D"
+
+    fun isValidWebUrl(raw: String): Boolean {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return false
+        val parsed = runCatching { Uri.parse(trimmed) }.getOrNull() ?: return false
+        val scheme = parsed.scheme?.lowercase()
+        return (scheme == "https" || scheme == "http") && !parsed.host.isNullOrBlank()
+    }
+
     // Strict UPI VPA format validation
     private val UPI_ID_REGEX = Regex("^[a-zA-Z0-9._-]{2,256}@[a-zA-Z]{2,64}$")
 

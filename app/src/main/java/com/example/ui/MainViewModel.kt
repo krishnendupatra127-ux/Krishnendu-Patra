@@ -244,6 +244,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { settingsRepo.setUpiId(upiId) }
     }
 
+    fun saveWebsiteUrl(url: String) {
+        viewModelScope.launch { settingsRepo.setWebsiteUrl(url) }
+    }
+
     // Auto-reply rules
     fun addOrUpdateRule(
         keyword: String,

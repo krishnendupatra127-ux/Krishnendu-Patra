@@ -141,7 +141,8 @@ data class AutoReplySettings(
     val spamBlockMode: SpamBlockMode = SpamBlockMode.SILENCE,
     val spamRiskThreshold: Int = 70,
     val referralCode: String = "",
-    val upiId: String = MonetizationConfig.DEFAULT_UPI_ID
+    val upiId: String = MonetizationConfig.DEFAULT_UPI_ID,
+    val websiteUrl: String = ""
 )
 
 class SettingsRepository private constructor(private val context: Context) {
@@ -164,6 +165,7 @@ class SettingsRepository private constructor(private val context: Context) {
         val SPAM_RISK_THRESHOLD = intPreferencesKey("spam_risk_threshold")
         val REFERRAL_CODE = stringPreferencesKey("referral_code")
         val UPI_ID = stringPreferencesKey("upi_id")
+        val WEBSITE_URL = stringPreferencesKey("website_url")
     }
 
     private val defaultApps = MessagingApp.primaryApps.map { it.id }.toSet()
@@ -186,7 +188,8 @@ class SettingsRepository private constructor(private val context: Context) {
             spamBlockMode = SpamBlockMode.fromId(prefs[Keys.SPAM_BLOCK_MODE]),
             spamRiskThreshold = prefs[Keys.SPAM_RISK_THRESHOLD] ?: 70,
             referralCode = prefs[Keys.REFERRAL_CODE].orEmpty(),
-            upiId = prefs[Keys.UPI_ID]?.takeIf { it.isNotBlank() } ?: MonetizationConfig.DEFAULT_UPI_ID
+            upiId = prefs[Keys.UPI_ID]?.takeIf { it.isNotBlank() } ?: MonetizationConfig.DEFAULT_UPI_ID,
+            websiteUrl = prefs[Keys.WEBSITE_URL].orEmpty()
         )
     }
 
@@ -285,6 +288,12 @@ class SettingsRepository private constructor(private val context: Context) {
             } else {
                 prefs[Keys.UPI_ID] = cleaned
             }
+        }
+    }
+
+    suspend fun setWebsiteUrl(url: String) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.WEBSITE_URL] = url.trim()
         }
     }
 

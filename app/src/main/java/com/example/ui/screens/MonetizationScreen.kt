@@ -78,7 +78,9 @@ fun MonetizationScreen(
     quotaStatus: QuotaStatus,
     referralCode: String,
     upiId: String,
+    websiteUrl: String,
     onSaveUpiId: (String) -> Unit,
+    onSaveWebsiteUrl: (String) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -259,6 +261,15 @@ fun MonetizationScreen(
                         }
                     }
                 }
+            }
+
+            item {
+                AppVerificationAndWebsiteCard(
+                    isBengali = isBengali,
+                    websiteUrl = websiteUrl,
+                    onSaveWebsiteUrl = onSaveWebsiteUrl,
+                    onShowMessage = onShowMessage
+                )
             }
 
             item { Spacer(modifier = Modifier.height(16.dp)) }
